@@ -1,0 +1,6 @@
+# Copy to local.properties (gitignored) and fill in.
+sdk.dir=/path/to/Android/sdk
+
+# Catalog key used by the official Suunto app. Without it the app shows only its built-in
+# list of official versions and cannot refresh it from Suunto.
+SUUNTO_APPKEY=
