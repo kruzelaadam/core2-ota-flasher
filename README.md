@@ -10,6 +10,20 @@ This project is an independent open-source tool meant only for research and for 
 
 This repository does **not** ship Suunto firmware, memory dumps, or proprietary libraries. The app downloads an official package on your phone from Suunto's catalog only if you put your own catalog key in `local.properties`. A modified ZIP stays on your machine.
 
+## Suunto Core 2 Flasher II
+
+<p align="center"><img src="android-ota-flasher-2/docs/screenshot.png" alt="Suunto Core 2 Flasher II" width="320"></p>
+
+The current app, in [`android-ota-flasher-2/`](android-ota-flasher-2/):
+
+- picks official firmware from Suunto's catalog and verifies every download;
+- flashes a modified Application `.bin`, the official firmware under a higher version, or your own complete ZIP;
+- builds and seals the package and checks it offline before anything is sent;
+- blocks flashing while the Suunto app could interfere on the Bluetooth link;
+- shows every stage, the watch's own progress and the confirmed result.
+
+The full feature list and a step-by-step guide to preparing a `.bin` or ZIP are in its [README](android-ota-flasher-2/README.md).
+
 ## What is in this repository
 
 | Path | What it is |

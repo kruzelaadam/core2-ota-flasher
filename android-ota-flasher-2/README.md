@@ -15,6 +15,67 @@ engine is covered by JVM tests against the official 1.14.2 and 1.13.44 packages.
 > not responsible for bricked, damaged or destroyed watches or any other hardware, lost data or
 > lost warranty. Flashing firmware, official or modified, can make the watch unusable.
 
+<p align="center"><img src="docs/screenshot.png" alt="Suunto Core 2 Flasher II" width="320"></p>
+
+## Features
+
+**Firmware source**
+- Official firmware list read from Suunto's catalog at every start, cached on the phone, with a
+  built-in fallback list when Suunto cannot be reached (or no catalog key is set).
+- Version picker with release dates and a *downloaded* marker; one tap download.
+- Every download is verified before use: known SHA-256 for 1.14.2 and 1.13.44, otherwise the
+  package must parse and contain the Application version the catalog promises. Stored packages
+  are re-checked on every use and deleted when corrupt.
+
+**Three ways to flash**
+- **Modified Application**: choose your `.bin`; the app builds the package from the official
+  version (Bootloaders and Bluetooth untouched).
+- **Flash original firmware**: sends Suunto's official firmware under a higher offered
+  version, e.g. to go back to stock after a mod.
+- **Custom ZIP**: sends your own complete package unchanged, after it passes the pre-flight.
+
+**Package builder**
+- Accepts a sealed image (used unchanged) or a body without trailer (the app writes the end
+  address at `0x24` and the CRC-32 trailer, once).
+- Optional 4-byte `0xFF` padding when the image would have the same length as the official one.
+- Offered version defaults to one patch above the official version; editable in *Expert mode*.
+- Reproducible STORED ZIP in the official entry order; **Save ZIP** exports exactly what will
+  be sent.
+
+**Offline pre-flight (nothing is sent unless it passes)**
+- ZIP structure: root-only entries, no duplicates, no data descriptors, local headers equal to
+  the central directory, JSON last, order equal to `firmwares[]`.
+- JSON: allowed keys only, types 0–3 exactly once, `size` and `crc32` equal to the bytes.
+- Bootloaders and Bluetooth byte-identical to the official package; Bluetooth checked as an
+  MCUboot image.
+- Application: magic, load address, end address, CRC trailer and residue, nothing after the
+  trailer, version word unchanged, length different from the official image, offered version
+  higher than the official one.
+
+**Safe transport**
+- Lists bonded Core 2 watches; asks for Bluetooth permission and to turn Bluetooth on.
+- *Link guard*: detects the Suunto app (or another known client) holding the *Nearby devices*
+  permission, blocks flashing and opens its settings; before connecting and after every drop
+  it checks that no other app keeps the Bluetooth link up.
+- Byte-exact courier: every read the watch makes is answered with an exact slice of the
+  verified package; reads that would resume from bytes this run never sent are refused.
+- Reconnects the way the stock app does; radio (Bluetooth) DFU over mcumgr when the watch asks
+  for it.
+- Runs as a foreground service with a notification while flashing.
+
+**Progress and results**
+- Stages S0–S7 with live status, per-part read progress, progress reported by the watch and
+  radio DFU state.
+- Success only when the watch reports the offered version afterwards; otherwise NOT CONFIRMED
+  or ERROR with the reason.
+- Full communication log on the phone; **Copy comm log** appears (in red) when something fails.
+
+**Clean interface**
+- Advanced inputs under *Expert mode*; package contents, pre-flight report and engine details
+  in collapsible sections.
+- Confirmation screen with a summary of the watch, firmware and offered version before
+  anything is sent.
+
 ## Using the app
 
 1. **Watch**: pick the bonded Core 2 (shown by serial number). Flashing stays blocked while
