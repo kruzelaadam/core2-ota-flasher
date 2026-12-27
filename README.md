@@ -2,6 +2,32 @@
 
 Independent open-source tool for aftermarket firmware and over-the-air updates of the **Suunto Core 2** (Explorer). The Android app serves a package over BLE the same way an official update does: the watch asks for each block, and the phone only answers. It can serve an official package downloaded from Suunto's catalog, or a ZIP you built locally.
 
+## The Core 2 projects
+
+This flasher is one of three related projects. Together they cover the whole path from source code to the watch:
+
+| Project | What it is for |
+|---|---|
+| **[core2-corium](https://github.com/kruzelaadam/core2-corium)** | **Corium**, an alternative firmware for the Core 2. Patch sources and build scripts that turn **your own copy** of the official Application 1.14.2 into a modified, sealed Application `.bin`. |
+| **[core2-emulator](https://github.com/kruzelaadam/core2-emulator)** | A Renode model of the watch's Epson chip with a browser console that draws the display and the buttons. Try a built image there before it touches a real watch. |
+| **core2-ota-flasher** (this repository) | The Android apps that send a finished `.bin` (or the official firmware) to the watch over Bluetooth, after checking it offline. |
+
+None of the three ships Suunto firmware. Each one works on files you obtain yourself.
+
+## Quick guide: from source to watch
+
+1. **Get the official firmware yourself.** You need the official package `Explorer-fw_1.14.2-A-5174928.zip`, and the watch has to run official 1.14.2 (or an earlier Corium). Flasher II can download the package from Suunto's catalog (*Choose firmware → Download*); keep it for your own use.
+2. **Build the modified Application** with [core2-corium](https://github.com/kruzelaadam/core2-corium): take `Application_v1.14.2.bin` out of the official ZIP and run its build script. The result is a sealed image such as `Application_v1.14.2-corium203.bin`. The exact commands are in the Corium README.
+3. **Try it in the emulator** (recommended): load the new Application together with your own bootloader images into [core2-emulator](https://github.com/kruzelaadam/core2-emulator) and go through the screens.
+4. **Flash it with Flasher II** ([`android-ota-flasher-2/`](android-ota-flasher-2/)):
+   - turn off the *Nearby devices* permission of the Suunto app (force stop is not enough);
+   - in the app pick the watch and official **1.14.2** under *Choose firmware*;
+   - under *Modified Application* tap *Choose .bin…* and pick your image (Corium images are already sealed, so the default *Sealed* is right);
+   - tap *Build and verify*, then *Flash*, confirm on the watch if it asks, and keep the app open until the result is shown.
+5. **Going back:** turn on *Flash original firmware* in Flasher II, or use *Original Suunto* in Core2OTA Lite. The official firmware is then installed under a higher version, so the watch accepts it.
+
+**A built image contains Suunto's firmware.** Keep your official package and anything you build from it for your own use. Do not publish them or upload them to a public place. This repository and the two projects above contain only original code, addresses and documentation.
+
 ## Disclaimer
 
 This project is an independent open-source tool meant only for research and for developing aftermarket firmware. It is not affiliated with Suunto, and it does not claim any of Suunto's copyrights. All trademarks belong to their owners.

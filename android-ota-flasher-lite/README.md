@@ -13,6 +13,10 @@ Under the hood it uses the same verified package engine and Bluetooth transport 
 > liability for bricked, damaged or destroyed watches, phones or any other hardware, or for any
 > other consequence. Flashing firmware, official or modified, can make the watch unusable.
 
+> Part of a three-project set: [core2-corium](https://github.com/kruzelaadam/core2-corium) (the modified firmware),
+> [core2-emulator](https://github.com/kruzelaadam/core2-emulator) (try an image before flashing) and this repository (getting it onto the watch).
+> See the [root README](../README.md#the-core-2-projects).
+
 ## Features
 
 - **Watch:** finds the paired Suunto Core 2 and shows it as `Suunto Core 2 (serial)`. With more than one paired watch you pick one.
@@ -58,6 +62,9 @@ The folder must be shared as *Anyone with the link*. Put one subfolder per relea
   without it the subfolder name is used, with `_` shown as spaces. Lines starting with `·`, `•`, `-`
   or `*` are shown as bullets, a short line followed by bullets as a heading, and a line starting with
   `@` as a small note. Long lines are fine: the app wraps them.
+
+A built Application contains Suunto's firmware. Only put files in the folder that you have the
+right to share, and keep the folder for your own watches.
 
 The app reads the folder through Google Drive's public embedded folder view, without an API key or sign-in.
 

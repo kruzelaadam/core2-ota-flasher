@@ -5,6 +5,10 @@ a **fail-closed, byte-exact courier**. It checks everything offline before it to
 the radio and sends every part exactly as the pre-flight saw it. Do not use it with any
 other watch.
 
+> Part of a three-project set: [core2-corium](https://github.com/kruzelaadam/core2-corium) builds a modified Application `.bin` from your own official image,
+> [core2-emulator](https://github.com/kruzelaadam/core2-emulator) lets you try it first, and this app flashes it to the watch.
+> A step-by-step path is in the [root README](../README.md#quick-guide-from-source-to-watch).
+
 ## Status
 
 Fully working: tested end to end on a Suunto Core 2 (Explorer A). The watch downloaded the
