@@ -24,11 +24,23 @@ The current app, in [`android-ota-flasher-2/`](android-ota-flasher-2/):
 
 The full feature list and a step-by-step guide to preparing a `.bin` or ZIP are in its [README](android-ota-flasher-2/README.md).
 
+## Core2OTA Lite
+
+A simplified end-user app, in [`android-ota-flasher-lite/`](android-ota-flasher-lite/), built on the same verified engine as Flasher II:
+
+- installs a modified firmware release from a public Google Drive folder and shows its release notes;
+- installs Suunto's latest original firmware to go back to stock;
+- refuses any modified Application built on a different Suunto version than the official package it would be packed with;
+- shows only the progress and the result: no debug or expert options.
+
+How to set up the Drive folder is in its [README](android-ota-flasher-lite/README.md).
+
 ## What is in this repository
 
 | Path | What it is |
 |---|---|
 | [`android-ota-flasher-2/`](android-ota-flasher-2/) | **Suunto Core 2 Flasher II**, the current app. Fail-closed: it builds the package from an official version and your modified Application (or takes your complete ZIP, or the official firmware under a higher version), verifies it offline and only then sends it. See its README. |
+| [`android-ota-flasher-lite/`](android-ota-flasher-lite/) | **Core2OTA Lite**, the simple user app: modified firmware from a Drive folder with release notes, or the original firmware, with strict version checks. See its README. |
 | [`android-ota-flasher/`](android-ota-flasher/) | The Android app. Original mode downloads an official ZIP. Modified mode reads a ZIP from a Google Drive folder you configure, or flashes a file the app already has. |
 | [`android-ota-flasher/scripts/`](android-ota-flasher/scripts/) | Check and repack a ZIP you edited yourself. These scripts do not download anything. |
 | [`android-ota-flasher/docs/`](android-ota-flasher/docs/) | The pull protocol and the rules for a package you build. |

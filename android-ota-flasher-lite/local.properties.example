@@ -1,0 +1,11 @@
+# Copy to local.properties (gitignored) and fill in.
+sdk.dir=/path/to/Android/sdk
+
+# Catalog key used by the official Suunto app. Without it the app shows only its built-in
+# list of official versions and cannot refresh it from Suunto.
+SUUNTO_APPKEY=
+
+# ID of a public Google Drive folder ("Anyone with the link") with one subfolder per release.
+# Each subfolder holds one sealed Application .bin and an optional release notes .txt.
+# Example: for https://drive.google.com/drive/folders/<ID> put <ID> here.
+DRIVE_FOLDER_ID=

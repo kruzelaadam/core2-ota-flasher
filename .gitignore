@@ -23,6 +23,7 @@ captures/
 *.zip
 !android-ota-flasher/gradle/wrapper/gradle-wrapper.jar
 !android-ota-flasher-2/gradle/wrapper/gradle-wrapper.jar
+!android-ota-flasher-lite/gradle/wrapper/gradle-wrapper.jar
 
 # Secrets and local config
 .env
