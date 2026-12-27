@@ -4,15 +4,16 @@ Independent open-source tool for aftermarket firmware and over-the-air updates o
 
 ## The Core 2 projects
 
-This flasher is one of three related projects. Together they cover the whole path from source code to the watch:
+This flasher is one of four related projects. Together they cover the whole path from source code to the watch:
 
 | Project | What it is for |
 |---|---|
+| **[core2-hardware](https://github.com/kruzelaadam/core2-hardware)** | **the watch itself**: everything known about the hardware: processor, display, sensors and their ranges, battery, memory, the Bluetooth chip and how the chips talk to each other, both bootloaders |
 | **[core2-corium](https://github.com/kruzelaadam/core2-corium)** | **Corium**, an alternative firmware for the Core 2. Patch sources and build scripts that turn **your own copy** of the official Application 1.14.2 into a modified, sealed Application `.bin`. |
 | **[core2-emulator](https://github.com/kruzelaadam/core2-emulator)** | A Renode model of the watch's Epson chip with a browser console that draws the display and the buttons. Try a built image there before it touches a real watch. |
 | **core2-ota-flasher** (this repository) | The Android apps that send a finished `.bin` (or the official firmware) to the watch over Bluetooth, after checking it offline. |
 
-None of the three ships Suunto firmware. Each one works on files you obtain yourself.
+None of the four ships Suunto firmware. Each one works on files you obtain yourself.
 
 ## Quick guide: from source to watch
 
